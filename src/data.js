@@ -307,6 +307,47 @@ export const projects = [
     viewLink: 'https://rotom-dex-pokedex.netlify.app/',
     github: 'https://github.com/Ananyo-Sen-B2530066/pokedex.git', 
   },
+  {
+    id: 'structural-breaks',
+    image: 'projects/structural-breaks.png',
+    name: 'Structural Breaks and Changepoint Analysis',
+    description:
+      'Econometric study of parameter stability — Monte Carlo evaluation of Chow and Bai–Perron-style break tests, applied to 144 months of Indian CPI data',
+    tags: ['Python', 'Econometrics', 'Time Series', 'Statistics', 'Monte Carlo'],
+    gradient: 'from-sky-500/25 to-indigo-500/25',
+    icon: '📈',
+    group: true,
+    period: 'Oct 2026 – Nov 2026',
+    caseStudy: {
+      kind: 'research',
+      tagline: 'Testing whether an economic relationship stays stable — in simulation and on 12 years of Indian CPI.',
+      problem:
+        'Time-series regressions assume the relationship between variables holds for the whole sample. Policy changes, crises, and institutional shifts can break that assumption: one pooled regression then averages across different regimes, and its inference can mislead. The project asks two practical questions — does the relationship actually stay stable, and how well do known-date and unknown-date break tests recover the truth when it is known?',
+      approach: [
+        'Built a Monte Carlo study of five data-generating processes — no break, intercept break, slope break, multiple breaks, and variance-only — with 5,000 replications at n = 300 and a minimum segment length of 30.',
+        'Implemented a known-date HAC-robust Chow-style joint Wald test and a Bai–Perron-style dynamic-programming segmentation, with BIC choosing the number of breaks.',
+        'Ran a one-factor-at-a-time robustness experiment: 14 configurations × 200 replications = 2,800 runs.',
+        'Applied the methods to 144 monthly All-India Combined CPI observations (Jan 2013 – Dec 2024), using ADF/KPSS diagnostics to justify modelling the first difference of log CPI.',
+      ],
+      metrics: [
+        { value: '5,000', label: 'Monte Carlo replications' },
+        { value: '2,800', label: 'robustness replications' },
+        { value: '144', label: 'months of CPI data' },
+        { value: 'p = 0.055', label: 'April 2020 HAC Wald test' },
+      ],
+      findings: [
+        'Chow rejection under no break was 4.9%, close to the nominal 5% size, and reached 100% in the intercept- and slope-break scenarios.',
+        'DP/BIC recovered the correct break count in 99.0–99.6% of replications across the coefficient-break scenarios, and selected zero coefficient breaks in 94.5% of the variance-only scenario.',
+        'In the CPI application the April 2020 HAC-robust Wald test gave W = 5.8055, p = 0.0549 — not significant at the 5% level.',
+        'DP/BIC selected zero coefficient breaks (SSR 0.006476, BIC −1420.436671), and the choice held across minimum segment lengths 24, 30 and 36.',
+      ],
+      discussion:
+        'The honest headline is a near-miss: April 2020 is an economically meaningful candidate date, but the test does not cross 5%, and the unknown-date procedure prefers a single coefficient regime. That is not evidence the pandemic left prices untouched — levels, volatility, or other parts of the process may have changed without a coefficient break. The main limitation is residual autocorrelation: Ljung–Box adjusted p-values stayed below 0.001 at lags 6, 12, 18 and 24, and persisted under AR(1) and AR(1,12) specifications, so the SSR-based segmentation is not autocorrelation-robust. A stronger follow-up would model the serial dependence explicitly and re-run the break analysis. The simulation’s high accuracy should also not be read as a guarantee on real data, where the true break structure is unknown.',
+      role: 'Group project · Econometrics · with Ayan Kumar Batabyal & Sagnik Chandra',
+    },
+    viewUrl: 'projects/structural-breaks.pdf',
+    github: 'https://github.com/Ananyo-Sen-B2530066/econometrics-structural-breaks',
+  },
 ]
 
 export const skillCategories = [
@@ -717,15 +758,6 @@ export const activeWork = [
     update: 'Dataset is collected to preprocess and clean.',
     date: 'Oct 2026',
     link: '', 
-  },
-{
-    name: 'TRACE: Temporal Regime Analysis and Changepoint Estimation',
-    project: 'Econometrics',
-    status: 'building',
-    group: true,
-    update: 'Practical Work of the project is done. Theoretical Part analysis and report building in progress.',
-    date: 'Nov 2026',
-    link: 'https://github.com/Ananyo-Sen-B2530066/econometrics-structural-breaks', 
   },
 ]
 
