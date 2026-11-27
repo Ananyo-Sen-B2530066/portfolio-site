@@ -348,6 +348,50 @@ export const projects = [
     viewUrl: 'projects/structural-breaks.pdf',
     github: 'https://github.com/Ananyo-Sen-B2530066/econometrics-structural-breaks',
   },
+  {
+    id: 'finance-markets',
+    image: 'projects/finance.png',
+    name: 'Comparative Financial Market Modelling',
+    description:
+      'Stochastic-process simulations, GARCH volatility models and HMM regime detection across NIFTY 50, Bank NIFTY, NIFTY IT, NIFTY Pharma and Reliance',
+    tags: ['Python', 'Finance', 'Time Series', 'GARCH', 'HMM', 'Streamlit'],
+    gradient: 'from-emerald-500/25 to-cyan-500/25',
+    icon: '💹',
+    group: true,
+    period: 'Sep 2026 – Nov 2026',
+    caseStudy: {
+      kind: 'research',
+      tagline: 'Do Gaussian market models survive real Indian returns? Simulating 16 years of prices, then testing GARCH and HMMs across five instruments.',
+      problem:
+        'Classical finance leans on random walks and geometric Brownian motion — Gaussian increments, constant volatility, independent steps. Real returns rarely behave that way: they are skewed, heavy-tailed, and cluster into volatile regimes. The project asks how far those textbook processes actually go, then whether GARCH volatility models and hidden Markov regimes describe Indian market data better — first for the NIFTY 50, then across five instruments.',
+      approach: [
+        'Built the data pipeline from Yahoo Finance: 4,101 NIFTY 50 prices → 4,100 log returns (Jan 2010 – Sep 2026), plus a common five-instrument sample of 3,829 returns each (Feb 2011 – Sep 2026).',
+        'Calibrated random walk, standard Brownian motion and GBM Monte Carlo simulations (1,000 paths over 4,100 increments, Δt = 1/252) and compared simulated against observed return distributions.',
+        'Estimated Gaussian and Student’s t-GARCH(1,1), compared constant-mean / AR(1) / AR(5) conditional means, and fitted two- and three-state Gaussian HMMs for volatility regimes.',
+        'Ran Jarque–Bera, ADF, Ljung–Box, ARCH-LM and variance-ratio diagnostics, then a chronological 80:20 out-of-sample volatility forecast with MSE/MAE/QLIKE and Diebold–Mariano tests.',
+        'Built a Streamlit application (MarketLab) to present the analysis and forecasts interactively.',
+      ],
+      metrics: [
+        { value: '4,100', label: 'NIFTY 50 daily log returns' },
+        { value: '3,829', label: 'common-sample returns per instrument' },
+        { value: '15,320', label: 'forecast records evaluated' },
+        { value: '60', label: 'Diebold–Mariano comparisons' },
+      ],
+      findings: [
+        'Random walk and GBM reproduced the mean and volatility by calibration, but not the observed skewness (−0.8795) or excess kurtosis (13.366) — Gaussian increments miss the tails.',
+        'Student’s t-GARCH beat Gaussian GARCH in-sample: AIC 10,776.24 vs 10,925.54 and BIC 10,807.83 vs 10,950.82, with ν ≈ 7.32.',
+        'The three-state HMM had lower AIC/BIC than two-state (10,849.30 vs 11,055.66; 10,937.77 vs 11,099.89), but its high-volatility state covered only 1.49% of days.',
+        'Out of sample, GARCH forecasts had lower MSE and QLIKE than the 20-day historical benchmark for all five instruments; 8 of 60 DM comparisons survived within-family Holm, none survived global Holm.',
+      ],
+      discussion:
+        'Two honest limits shape the reading. First, the original NIFTY 50 sample (4,100 returns from 2010) and the five-instrument sample (3,829 common returns from 2011) are different datasets, so the results are complementary rather than directly comparable. Second, matching simulated moments is not independent validation — the simulations are calibrated from the same history. The comparative evidence is strongest on in-sample fit (Student’s t wins for every instrument) and on MSE/QLIKE forecasting against the historical benchmark; the DM tests weaken once multiplicity is handled globally, so no single conditional-mean specification is established as universally best. The HMM’s high-volatility state is based on few observations and should be treated cautiously. The natural next steps are a nested-model-aware DM procedure (Clark–West), a longer common sample, and rolling re-estimation instead of fixed parameters.',
+      role: 'Group project · Finance · with Ashish Kr. Samantaray, Niladri Banerjee & Rupam Das',
+    },
+    viewUrl: 'projects/finance.pdf',
+    viewLink: 'https://market-lab-finance.streamlit.app/',
+    github: 'https://github.com/Niladri232/Comparative-Financial-Market-Modelling.git',
+    appGithub: 'https://github.com/Ananyo-Sen-B2530066/MarketLab.git',
+  },
 ]
 
 export const skillCategories = [
@@ -749,15 +793,6 @@ export const activeWork = [
     update: 'Studying the EEG data, EEG Features among the participants begin the comparison study',
     date: 'Oct 2026',
     link: 'https://github.com/Ananyo-Sen-B2530066/mental-health.git', 
-  },
-{
-    name: 'Random Walk vs Brownian Motion vs Real Stock Markets',
-    project: 'Finance',
-    status: 'building',
-    group: true,
-    update: 'Dataset is collected to preprocess and clean.',
-    date: 'Oct 2026',
-    link: '', 
   },
 ]
 
