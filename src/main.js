@@ -268,7 +268,7 @@ function loadProjects() {
           ${project.image ? `<img src="${project.image}" alt="${project.name}" width="800" height="450" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
         </div>
         <h3 class="font-display text-2xl font-semibold mb-1.5">${project.name}</h3>
-        <p class="text-primary-deep text-xs mb-3">${project.period}</p>
+        <p class="text-primary text-xs mb-3">${project.period}</p>
         ${project.fest ? `<p class="text-[11px] font-medium text-accent mb-3 flex items-center gap-1.5"><span aria-hidden="true">🎪</span>${project.fest}</p>` : ''}
         <p class="text-sm text-ink-soft mb-4 leading-relaxed flex-1">${project.description}</p>
         <div class="flex flex-wrap gap-2 mb-4">
@@ -365,7 +365,7 @@ function loadActiveWork() {
           <h3 class="font-display text-xl font-semibold">${item.name || item.project}</h3>
           <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wide border whitespace-nowrap shrink-0 ${ACTIVE_STATUS_STYLES[item.status] || ACTIVE_STATUS_STYLES.exploring}">${item.status}</span>
         </div>
-        ${item.name && item.project && item.name !== item.project ? `<p class="text-primary-deep text-xs mb-2">${item.project}</p>` : ''}
+        ${item.name && item.project && item.name !== item.project ? `<p class="text-primary text-xs mb-2">${item.project}</p>` : ''}
         <p class="text-sm text-ink-soft leading-relaxed flex-1">${item.update}</p>
         <div class="flex items-center justify-between gap-3 mt-4 pt-4 border-t border-white/10">
           <span class="font-mono text-sm text-ink-faint">${item.date}</span>
@@ -403,7 +403,7 @@ function renderSkillFilters() {
   bar.innerHTML = skillCategories
     .map((category) => {
       const count = category.id === 'all' ? skills.length : skills.filter((s) => s.category === category.id).length
-      return `<button type="button" class="skill-filter" data-category="${category.id}" aria-pressed="${category.id === 'all'}" aria-controls="skillGrid skillDetail" aria-label="${category.name}, ${count} skills">
+      return `<button type="button" class="skill-filter" data-category="${category.id}" aria-pressed="${category.id === 'all'}" aria-controls="skillGrid skillDetail">
         ${category.name}<span class="count" aria-hidden="true">${count}</span>
       </button>`
     })
@@ -545,14 +545,30 @@ function loadSkills() {
   if (skills[0]) selectSkill(skills[0].id, false)
 }
 
+function syncSiteStats() {
+  document.querySelectorAll('[data-stat="projects"]').forEach((el) => {
+    el.dataset.target = String(projects.length)
+  })
+  document.querySelectorAll('[data-stat="skills"]').forEach((el) => {
+    el.dataset.target = String(skills.length)
+  })
+}
+
 let statsAnimated = false
 function animateStats() {
   if (statsAnimated) return
+  syncSiteStats()
   statsAnimated = true
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   document.querySelectorAll('.stat-number').forEach((stat) => {
     const target = parseInt(stat.dataset.target, 10)
     if (Number.isNaN(target)) return
+
+    if (reduceMotion) {
+      stat.textContent = target
+      return
+    }
 
     const duration = 1200
     const start = performance.now()
@@ -877,7 +893,7 @@ const TERMINAL_LINES = [
   ],
   [
     { t: '→ ', c: 'tok-prom' },
-    { t: '10 projects · 24 skills · building what I learn', c: 'tok-dim' },
+    { t: `${projects.length} projects · ${skills.length} skills · building what I learn`, c: 'tok-dim' },
   ],
 ]
 
@@ -1256,6 +1272,7 @@ function heroInView() {
 
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('year').textContent = new Date().getFullYear()
+  syncSiteStats()
   loadProjects()
   loadActiveWork()
   loadSkills()

@@ -4,9 +4,13 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
+    "prebuild": "find public -name .DS_Store -delete",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
+  },
+  "engines": {
+    "node": ">=20.19"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.11",
