@@ -434,7 +434,9 @@ export const projects = [
       role: 'Solo · M.Sc. Term Project · Supervised by Dr. Sudipta Das & Dr. Soumitra Samanta',
     },
     viewUrl: 'projects/term-project.pdf',
+    viewLink: 'https://mental-health-dashboard-jet.vercel.app/',
     github: 'https://github.com/Ananyo-Sen-B2530066/mental-health.git',
+    appGithub: 'https://github.com/Ananyo-Sen-B2530066/mental-health-dashboard.git',
   },
 ]
 
