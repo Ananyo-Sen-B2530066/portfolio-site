@@ -403,6 +403,7 @@ export const projects = [
   },
   {
     id: 'term-project-eeg',
+    hidden: true,
     image: 'projects/term-project.png',
     name: 'Brain Activity and Learning Improvement in Children with Learning Difficulties',
     description: 'Secondary analysis of paired psychometric, task-event and scalp EEG data from 76 children — testing whether a three-month reading and mathematics intervention added benefit, and where the largest EEG differences actually came from',
