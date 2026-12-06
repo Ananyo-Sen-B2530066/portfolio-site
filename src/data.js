@@ -10,6 +10,11 @@ export const social = {
   phone: '+917029281649',
 }
 
+// Per-project visibility flags (optional):
+//   hidden: true      -> the card is dropped everywhere: grid, filters, counts, hero stat, terminal.
+//   hideDetails: true -> the card stays, but its "Deep dive" button and modal are disabled.
+// These are presentation flags only. Hidden content still ships inside the JS bundle,
+// so delete the entry entirely if the data itself must not be public.
 export const projects = [
   {
     id: 'ug-dissertation',

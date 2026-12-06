@@ -15,6 +15,7 @@ Personal portfolio of **Ananyo Sen**, a Data Science & AI student at RKMVERI. Bu
 - Interactive skills explorer — filter by category, tap a skill for a live detail panel
 - Zoom project cards — click any card to zoom into a scrollable deep-dive (problem → approach → real results for academic work, "idea → build" story for personal projects), with stack, role, and links
 - Project filters — show all, academic projects only, or personal builds, with live counts
+- Per-project visibility — `hidden: true` removes a card everywhere; `hideDetails: true` keeps the card but disables its deep dive (presentation-only: the data still ships in the bundle)
 - Self-updating counts — project and skill totals derive from `src/data.js`
 - Marquee tech strip and scroll-reveal sections
 - Itinerary of projects, fests (used live at Perceptron), coursework, certifications, courses-in-progress, and hobbies

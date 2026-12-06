@@ -138,6 +138,10 @@ body {
   cursor: zoom-in;
 }
 
+.project-card.no-details {
+  cursor: default;
+}
+
 .project-card[hidden] {
   display: none;
 }

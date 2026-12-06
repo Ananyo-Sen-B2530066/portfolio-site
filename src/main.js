@@ -12,6 +12,10 @@ import {
   activeWork,
 } from './data.js'
 
+// Presentation-only visibility flags (see the note above the projects array).
+// Hidden projects are dropped from the grid, filters, counts, hero stat and terminal.
+const visibleProjects = projects.filter((project) => !project.hidden)
+
 const GITHUB_ICON =
   '<path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.95.68 1.91 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.25 10.25 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/>'
 
@@ -243,15 +247,17 @@ function initProjectToggles(grid) {
     const toggle = event.target.closest('.project-toggle')
     if (toggle) {
       const card = toggle.closest('.project-card')
-      const project = projects.find((p) => p.id === card?.dataset.project)
-      if (project) openProjectViewer(project, toggle)
+      const project = visibleProjects.find((p) => p.id === card?.dataset.project)
+      if (project && !project.hideDetails) openProjectViewer(project, toggle)
       return
     }
     // Clicking anywhere else on the card zooms in too.
     const card = event.target.closest('.project-card')
     if (!card) return
-    const project = projects.find((p) => p.id === card.dataset.project)
-    if (project) openProjectViewer(project, card.querySelector('.project-toggle') || card)
+    const project = visibleProjects.find((p) => p.id === card.dataset.project)
+    if (project && !project.hideDetails) {
+      openProjectViewer(project, card.querySelector('.project-toggle') || card)
+    }
   })
 }
 
@@ -259,10 +265,10 @@ function loadProjects() {
   const grid = document.getElementById('projectsGrid')
   if (!grid) return
 
-  grid.innerHTML = projects
+  grid.innerHTML = visibleProjects
     .map(
       (project, index) => `
-      <article class="reveal card card-hover tilt card-accent project-card p-6 flex flex-col" data-project="${project.id}" data-kind="${project.caseStudy?.kind || 'research'}" data-delay="${(index % 3) * 90}">
+      <article class="reveal card card-hover tilt card-accent project-card p-6 flex flex-col${project.hideDetails ? ' no-details' : ''}" data-project="${project.id}" data-kind="${project.caseStudy?.kind || 'research'}" data-delay="${(index % 3) * 90}">
         ${project.group ? `<span class="badge-on-border inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wide border bg-accent-soft text-[#f9a8d4] border-accent/30"><span aria-hidden="true">👥</span>Group</span>` : ''}
         <div class="relative h-36 bg-gradient-to-br ${project.gradient} rounded-xl mb-5 overflow-hidden border border-white/10">
           ${project.image ? `<img src="${project.image}" alt="${project.name}" width="800" height="450" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.style.display='none'">` : ''}
@@ -279,7 +285,7 @@ function loadProjects() {
           ${project.viewLink ? `<a href="${project.viewLink}" target="_blank" rel="noopener" class="px-4 py-2 bg-ink/5 text-ink rounded-lg hover:bg-ink/10 transition text-sm font-medium">Live Demo →</a>` : ''}
           ${project.github && project.github !== '[EDIT]' ? `<a href="${project.github}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 border border-white/15 text-ink rounded-lg hover:border-accent hover:text-accent transition text-sm font-medium"><svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">${GITHUB_ICON}</svg><span>${project.appGithub ? 'Project Code' : 'Code'}</span></a>` : ''}
           ${project.appGithub && project.appGithub !== '[EDIT]' ? `<a href="${project.appGithub}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 border border-white/15 text-ink rounded-lg hover:border-accent hover:text-accent transition text-sm font-medium"><svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4" aria-hidden="true">${GITHUB_ICON}</svg><span>App Code</span></a>` : ''}
-          ${project.caseStudy ? `<button type="button" class="project-toggle" aria-haspopup="dialog" aria-label="${project.caseStudy.kind === 'web' ? 'Read the idea behind' : 'Read the deep dive on'}: ${project.name}"><span class="project-toggle-label">${project.caseStudy.kind === 'web' ? 'The idea' : 'Deep dive'}</span>${project.caseStudy.kind === 'web' ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"></path></svg>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`}</button>` : ''}
+          ${project.caseStudy && !project.hideDetails ? `<button type="button" class="project-toggle" aria-haspopup="dialog" aria-label="${project.caseStudy.kind === 'web' ? 'Read the idea behind' : 'Read the deep dive on'}: ${project.name}"><span class="project-toggle-label">${project.caseStudy.kind === 'web' ? 'The idea' : 'Deep dive'}</span>${project.caseStudy.kind === 'web' ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.4 1 2.3h6c0-.9.4-1.8 1-2.3A7 7 0 0 0 12 2z"></path></svg>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`}</button>` : ''}
         </div>
       </article>`,
     )
@@ -306,8 +312,8 @@ function renderProjectFilters() {
   bar.innerHTML = PROJECT_FILTERS.map((filter) => {
     const count =
       filter.id === 'all'
-        ? projects.length
-        : projects.filter((p) => (p.caseStudy?.kind || 'research') === filter.id).length
+        ? visibleProjects.length
+        : visibleProjects.filter((p) => (p.caseStudy?.kind || 'research') === filter.id).length
     return `<button type="button" class="project-filter" data-filter="${filter.id}" aria-pressed="${filter.id === 'all'}" aria-controls="projectsGrid">${filter.name}<span class="count" aria-hidden="true">${count}</span></button>`
   }).join('')
 
@@ -336,7 +342,7 @@ function applyProjectFilter() {
   })
 
   const status = document.getElementById('projectFilterStatus')
-  if (status) status.textContent = `Showing ${visible} of ${projects.length} projects`
+  if (status) status.textContent = `Showing ${visible} of ${visibleProjects.length} projects`
 }
 
 /* ---------- Active work (current projects in progress) ---------- */
@@ -547,7 +553,7 @@ function loadSkills() {
 
 function syncSiteStats() {
   document.querySelectorAll('[data-stat="projects"]').forEach((el) => {
-    el.dataset.target = String(projects.length)
+    el.dataset.target = String(visibleProjects.length)
   })
   document.querySelectorAll('[data-stat="skills"]').forEach((el) => {
     el.dataset.target = String(skills.length)
@@ -893,7 +899,7 @@ const TERMINAL_LINES = [
   ],
   [
     { t: '→ ', c: 'tok-prom' },
-    { t: `${projects.length} projects · ${skills.length} skills · building what I learn`, c: 'tok-dim' },
+    { t: `${visibleProjects.length} projects · ${skills.length} skills · building what I learn`, c: 'tok-dim' },
   ],
 ]
 
