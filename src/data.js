@@ -396,6 +396,46 @@ export const projects = [
     github: 'https://github.com/Niladri232/Comparative-Financial-Market-Modelling.git',
     appGithub: 'https://github.com/Ananyo-Sen-B2530066/MarketLab.git',
   },
+  {
+    id: 'term-project-eeg',
+    image: 'projects/term-project.png',
+    name: 'Brain Activity and Learning Improvement in Children with Learning Difficulties',
+    description: 'Secondary analysis of paired psychometric, task-event and scalp EEG data from 76 children — testing whether a three-month reading and mathematics intervention added benefit, and where the largest EEG differences actually came from',
+    tags: ['Python', 'EEG', 'Statistics', 'Signal Processing'],
+    gradient: 'from-indigo-500/25 to-fuchsia-500/25',
+    icon: '🧠',
+    period: 'Jul 2026 – Dec 2026',
+    caseStudy: {
+      kind: 'research',
+      tagline: 'Did a learning intervention add anything beyond three months of school? And why were the biggest EEG differences already there before training?',
+      problem:
+        'Children may read more fluently or solve arithmetic faster after three months of schooling, so a gain alone cannot be attributed to an intervention. The source study paired 76 children aged 7–13 at PRE and POST, with reading and mathematics groups analysed separately. The project asks three distinct questions: did each arm change, did the arms change differently, and did the EEG recordings explain either change. Keeping those questions apart matters because a group can improve without any intervention-specific advantage, and because a difference between groups may predate the training entirely.',
+      approach: [
+        'Worked from the public OpenNeuro release (ds006260, v1.0.1): paired psychometric outcomes, task event markers and 32-channel EEG at 256 Hz for 76 children, with 63 contributing complete recordings to the EEG figures.',
+        'Tested behavioral change with one-sample Hotelling T² within each arm and a MANOVA (Wilks’ Λ) between arms, then returned to the workbook units to report the direction and size of each outcome change.',
+        'Reconstructed task timing from event markers: 3,060 mathematics response intervals across 153 blocks, plus 63 valid reading-duration records; summarised each child once rather than treating trials as independent.',
+        'Built the EEG pipeline with a 0.5–50 Hz FIR filter, Welch spectra (2,048-sample windows, 50% overlap), five bands (delta–gamma) and five scalp regions, then tested paired change within arms (Wilcoxon) and between arms (Mann–Whitney) with Holm correction across 500 + 250 tests.',
+        'Audited provenance: re-derived 51,200 channel-band rows and 8,000 regional means, traced the largest power outliers to their channels, and repeated the PRE comparison under a source-ID restriction and the original investigators’ quality labels.',
+      ],
+      metrics: [
+        { value: '76', label: 'children · paired PRE/POST' },
+        { value: '0.503 / 0.377', label: 'between-arm p · reading / mathematics' },
+        { value: '0 / 750', label: 'EEG tests surviving Holm correction' },
+        { value: '1,500 / 1,500', label: 'plotted means & counts reproduced' },
+      ],
+      findings: [
+        'Both arms improved: reading speed rose by 15.32 words/min (experimental) and 17.31 (control), while mathematics WRAT-4 rose by 6.74 and 7.95 points. The arms did not differ significantly in reading (p = 0.5030) or mathematics (p = 0.3772).',
+        'The largest EEG differences were present before training: mathematics frontal gamma was 12.59% in the experimental arm versus 2.79% in controls at PRE, with both near 2% at POST; reading showed 12.53% versus 4.16%.',
+        'None of the 500 within-arm or 250 between-arm EEG comparisons survived Holm correction. One exploratory result (reading activity, occipital beta, p = 0.0165) depended on excluding flagged observations and fell to 8 experimental and 9 control children.',
+        'The computation was reproducible — all 1,500 group means and counts matched — but the PRE gap attenuated only after setting aside source IDs 49–67 (16 experimental children, no controls) and persisted under the original quality screen (63 → 47 children).',
+      ],
+      discussion:
+        'The behavioral result is a gain in both arms, not evidence that the program added benefit; the MANOVAs are also not proof of equivalence at these sample sizes. The EEG story is the more interesting negative: the pattern that looks like convergence is a difference that already existed at PRE, and the 1–30 Hz filter applied before the data were released limits what the gamma band can mean. Tracing the gap to a source-ID range and to the original quality labels gives the data owners specific records to check, but does not establish a cause. The honest conclusion is that neither a frequency band nor a screening threshold should be read as a learning marker from this sample; linking each child’s EEG change to their own score change is the next testable step.',
+      role: 'Solo · M.Sc. Term Project · Supervised by Dr. Sudipta Das & Dr. Soumitra Samanta',
+    },
+    viewUrl: 'projects/term-project.pdf',
+    github: 'https://github.com/Ananyo-Sen-B2530066/mental-health.git',
+  },
 ]
 
 export const skillCategories = [
@@ -789,14 +829,6 @@ export const activeWork = [
     update: 'EDA in progress, then the main part of the project will begin',
     date: 'Oct 2026',
     link: 'https://github.com/Ananyo-Sen-B2530066/project-epione.git',
-  },
-{
-    name: 'Brain Activity and Learning Improvement in Children with Learning Difficulties',
-    project: 'M.Sc. Term Project',
-    status: 'building',
-    update: 'Studying the EEG data, EEG Features among the participants begin the comparison study',
-    date: 'Oct 2026',
-    link: 'https://github.com/Ananyo-Sen-B2530066/mental-health.git', 
   },
 ]
 
